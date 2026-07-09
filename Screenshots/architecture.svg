@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 760" width="700" height="760" font-family="Menlo, Monaco, monospace">
+  <rect width="700" height="760" fill="#1e1e2e"/>
+  <text x="30" y="45" font-size="22" fill="#f5f5f5" font-weight="bold">ResponseCacheKit Architecture</text>
+
+  <!-- Caller -->
+  <rect x="230" y="70" width="240" height="50" rx="8" fill="#313244" stroke="#89b4fa" stroke-width="2"/>
+  <text x="350" y="101" font-size="16" fill="#cdd6f4" text-anchor="middle">Caller</text>
+
+  <line x1="350" y1="120" x2="350" y2="160" stroke="#89b4fa" stroke-width="2"/>
+  <polygon points="350,168 344,156 356,156" fill="#89b4fa"/>
+
+  <!-- ResponseCache actor -->
+  <rect x="180" y="170" width="340" height="70" rx="8" fill="#45475a" stroke="#f9e2af" stroke-width="3"/>
+  <text x="350" y="200" font-size="17" fill="#f9e2af" text-anchor="middle" font-weight="bold">ResponseCache (actor)</text>
+  <text x="350" y="222" font-size="12" fill="#bac2de" text-anchor="middle">response(for:) / store(_:for:) / invalidate / clear</text>
+
+  <!-- pluggable protocols feeding in from the left -->
+  <rect x="10" y="160" width="150" height="40" rx="6" fill="#313244" stroke="#a6e3a1" stroke-width="1.5"/>
+  <text x="85" y="185" font-size="12" fill="#a6e3a1" text-anchor="middle">CacheKeyStrategy</text>
+  <line x1="160" y1="180" x2="178" y2="195" stroke="#a6e3a1" stroke-width="1.5"/>
+
+  <rect x="10" y="205" width="150" height="40" rx="6" fill="#313244" stroke="#a6e3a1" stroke-width="1.5"/>
+  <text x="85" y="230" font-size="12" fill="#a6e3a1" text-anchor="middle">EvictionPolicy</text>
+  <line x1="160" y1="225" x2="178" y2="215" stroke="#a6e3a1" stroke-width="1.5"/>
+
+  <rect x="540" y="182" width="150" height="40" rx="6" fill="#313244" stroke="#a6e3a1" stroke-width="1.5"/>
+  <text x="615" y="207" font-size="12" fill="#a6e3a1" text-anchor="middle">CacheClock</text>
+  <line x1="540" y1="202" x2="522" y2="205" stroke="#a6e3a1" stroke-width="1.5"/>
+
+  <!-- HIT / MISS branch -->
+  <line x1="270" y1="240" x2="200" y2="300" stroke="#a6e3a1" stroke-width="2"/>
+  <line x1="430" y1="240" x2="500" y2="300" stroke="#f38ba8" stroke-width="2"/>
+
+  <rect x="60" y="300" width="280" height="60" rx="8" fill="#1e2b23" stroke="#a6e3a1" stroke-width="2"/>
+  <text x="200" y="325" font-size="14" fill="#a6e3a1" text-anchor="middle" font-weight="bold">HIT</text>
+  <text x="200" y="345" font-size="12" fill="#cdd6f4" text-anchor="middle">return cached response —</text>
+  <text x="200" y="360" font-size="12" fill="#cdd6f4" text-anchor="middle">no provider call, no cost</text>
+
+  <rect x="380" y="300" width="280" height="60" rx="8" fill="#2b1e22" stroke="#f38ba8" stroke-width="2"/>
+  <text x="520" y="325" font-size="14" fill="#f38ba8" text-anchor="middle" font-weight="bold">MISS</text>
+  <text x="520" y="345" font-size="12" fill="#cdd6f4" text-anchor="middle">caller calls the provider,</text>
+  <text x="520" y="360" font-size="12" fill="#cdd6f4" text-anchor="middle">then store() the response</text>
+
+  <line x1="520" y1="360" x2="520" y2="400" stroke="#f38ba8" stroke-width="2"/>
+  <polygon points="520,408 514,396 526,396" fill="#f38ba8"/>
+
+  <!-- ProviderGatewayKit -->
+  <rect x="330" y="410" width="340" height="60" rx="8" fill="#313244" stroke="#89b4fa" stroke-width="2"/>
+  <text x="500" y="435" font-size="15" fill="#89dceb" text-anchor="middle" font-weight="bold">ProviderGatewayKit</text>
+  <text x="500" y="455" font-size="12" fill="#bac2de" text-anchor="middle">ProviderRouter — routes to a real LLMProvider</text>
+
+  <!-- TokenMeterKit sidebar -->
+  <rect x="30" y="410" width="260" height="60" rx="8" fill="#313244" stroke="#cba6f7" stroke-width="2"/>
+  <text x="160" y="435" font-size="15" fill="#cba6f7" text-anchor="middle" font-weight="bold">TokenMeterKit</text>
+  <text x="160" y="455" font-size="12" fill="#bac2de" text-anchor="middle">meters the cost a MISS actually paid</text>
+
+  <!-- Statistics footer -->
+  <rect x="60" y="510" width="580" height="200" rx="8" fill="#181825" stroke="#585b70" stroke-width="1.5"/>
+  <text x="90" y="540" font-size="14" fill="#f9e2af" font-weight="bold">CacheStatistics (running lifetime totals)</text>
+  <text x="90" y="568" font-size="13" fill="#cdd6f4" font-family="Menlo, monospace">hits, misses, evictions, expirations</text>
+  <text x="90" y="592" font-size="13" fill="#cdd6f4" font-family="Menlo, monospace">hitRate — computed from hits / totalLookups</text>
+  <text x="90" y="616" font-size="13" fill="#cdd6f4" font-family="Menlo, monospace">estimatedSavings — credited on every HIT</text>
+  <text x="90" y="650" font-size="12" fill="#9399b2">clear() empties storage but preserves these</text>
+  <text x="90" y="668" font-size="12" fill="#9399b2">counters — they answer "how much has this</text>
+  <text x="90" y="686" font-size="12" fill="#9399b2">cache saved so far", which stays meaningful</text>
+  <text x="90" y="704" font-size="12" fill="#9399b2">across a content reset.</text>
+</svg>
